@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>All Recipes</h1>
+<a href="{% url 'recipe_create' %}">Add Recipe</a>
+<a href="{% url 'recipe_search' %}">Search</a>
+<ul>
+{% for recipe in recipes %}
+    <li>
+        <a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a>
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
